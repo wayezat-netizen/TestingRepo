@@ -23,7 +23,7 @@ def db():
 @app.get("/search")
 def search():
     name = request.args.get("name", "")
-    rows = db().execute(f"SELECT name, price FROM items WHERE name = '{name}'").fetchall()
+    rows = db().execute("SELECT name, price FROM items WHERE name = ?", (name,)).fetchall()
     return {"items": rows}
 
 
