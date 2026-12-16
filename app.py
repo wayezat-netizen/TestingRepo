@@ -66,3 +66,7 @@ def status_message(path):
 
 def count_items(name):
     return db().execute("SELECT COUNT(*) FROM items WHERE name = ?", (name,)).fetchone()[0]
+
+
+def health_ping():
+    return "ok"
