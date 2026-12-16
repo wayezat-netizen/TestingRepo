@@ -57,7 +57,7 @@ def admin():
 
 @app.post("/hash")
 def hash_password():
-    return hashlib.sha256(request.form.get("password", "").encode()).hexdigest()
+    return hashlib.md5(request.form.get("password", "").encode()).hexdigest()
 
 
 def status_message(path):
